@@ -54,7 +54,7 @@ ol, ul { list-style: none; } i { font-style: normal; }
 #tags ul { visibility: hidden; opacity: 0; }
 #tags li { position: absolute; left: 0; top: 0; will-change: transform; }
 .tag { display: block; position: relative; translate: -50% -100%; padding-bottom: calc(4.2 * var(--u)); transform-origin: 50% 100%; scale: 0; opacity: 0; transition: scale .22s, opacity .18s; }
-.tag b { display: block; background: #fff; border-radius: calc(1 * var(--u)); padding: calc(.75 * var(--u)) calc(2 * var(--u)) calc(.9 * var(--u)); font-size: calc(3.7 * var(--u)); line-height: 1.25; white-space: nowrap; box-shadow: 0 calc(.45 * var(--u)) 0 rgba(38, 50, 61, .22); }
+.tag b { display: block; background: #fff; border-radius: calc(1 * var(--u)); padding: calc(.75 * var(--u)) calc(2 * var(--u)) calc(.9 * var(--u)); font-size: calc(3.7 * var(--u)); line-height: 1.25; white-space: nowrap; text-align: center; box-shadow: 0 calc(.45 * var(--u)) 0 rgba(38, 50, 61, .22); }
 .tag::after { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(.6 * var(--u)); height: calc(4.3 * var(--u)); margin-left: calc(-.3 * var(--u)); background: #fff; border-radius: 0 0 calc(.3 * var(--u)) calc(.3 * var(--u)); }
 .big .tag b { font-size: calc(4.7 * var(--u)); }
 .on .tag { scale: 1; opacity: 1; transition: scale .55s var(--pop-in), opacity .12s; transition-delay: calc(.12s + var(--i) * .13s); }
@@ -92,6 +92,7 @@ ol, ul { list-style: none; } i { font-style: normal; }
   .line { left: calc(50% - 58 * var(--u)); width: calc(116 * var(--u)); padding-inline: calc(1 * var(--u)); }
   .plaque { right: 50%; translate: 50% 0; top: calc(46 * var(--u)); } .plaque::before { display: none; } .tag b { font-size: calc(4.6 * var(--u)); } .big .tag b { font-size: calc(5 * var(--u)); }
   html:not(.flat) [data-at="oden"] .tag { padding-bottom: calc(22 * var(--u)); } html:not(.flat) [data-at="oden"] .tag::after { height: calc(22.1 * var(--u)); }
+  html:not(.flat) [data-at="show"] .tag { padding-bottom: calc(14 * var(--u)); } html:not(.flat) [data-at="show"] .tag::after { height: calc(14.1 * var(--u)); }
   #s5 .plaque { right: calc(50% + 24 * var(--u)); translate: none; }
 }
 /* 不要動畫 */

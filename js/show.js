@@ -29,7 +29,7 @@
   let roll = 0, rest = 0; addEventListener('wheel', e => { e.preventDefault(); const n = performance.now(); if (n - rest < 90 || n - roll < 550) { rest = n; return; } if (Math.abs(e.deltaY) + Math.abs(e.deltaX) < 6) return; rest = roll = n; (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) > 0 ? next() : prev(); }, { passive: false });
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) show(n - 1, 0); });
 
-  document.querySelectorAll('.tags li').forEach(li => { const i = [...li.parentNode.children].indexOf(li), s = document.createElement('span'), b = document.createElement('b'); b.textContent = li.textContent; li.textContent = ''; s.className = 'tag'; s.style.setProperty('--i', i); s.append(b); li.append(s); });
+  document.querySelectorAll('.tags li').forEach(li => { const i = [...li.parentNode.children].indexOf(li), s = document.createElement('span'), b = document.createElement('b'); b.append(...li.childNodes); s.className = 'tag'; s.style.setProperty('--i', i); s.append(b); li.append(s); });
   function flat() { off3d = true; root.classList.add('flat'); root.style.setProperty('--bg', ['#BFE3EF', '#BFE3EF', '#BFE3EF', '#BDE4F2', '#F4B27C', '#1D1B45', '#BFE3EF', '#BFE3EF'][at]); slides.forEach((e, k) => { const on = k === at; e.style.visibility = on ? 'visible' : 'hidden'; e.style.opacity = on ? 1 : 0; e.classList.toggle('on', on); e.classList.toggle('live', on); }); }
 
   show(at, 0); await Promise.race([document.fonts.load('700 20px Sign', 'Food日本'), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
