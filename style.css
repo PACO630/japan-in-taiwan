@@ -122,6 +122,7 @@ ol, ul { list-style: none; } i { font-style: normal; }
   .line { left: calc(50% - 58 * var(--u)); width: calc(116 * var(--u)); padding-inline: calc(1 * var(--u)); } .noren { left: calc(50% - 57 * var(--u)); width: calc(114 * var(--u)); } .noren h2 { font-size: calc(7 * var(--u)); }
   .stamp { left: calc(50% - 20 * var(--u)); top: calc(30 * var(--u)); width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
   .plaque { right: 50%; translate: 50% 0; top: calc(46 * var(--u)); } .plaque::before { display: none; } .tag b { font-size: calc(4.6 * var(--u)); } .big .tag b { font-size: calc(5 * var(--u)); }
+  html:not(.flat) [data-at="tv"] .tag { padding-bottom: calc(13 * var(--u)); } html:not(.flat) [data-at="tv"] .tag::after { height: calc(13.1 * var(--u)); }
 }
 /* 不要動畫 */
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } }
