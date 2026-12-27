@@ -51,10 +51,10 @@
   const CUT = [
     [-1, 'start', [30, 15, 34], [0, 2, -2], 32, 'morning', ST.start - 26],
     [0, 'start', [2, 5.4, 22.5], [-.6, 4.9, -2], 32, 'morning', ST.start + 5.2],
-    [1, 'start', [1, 4.1, 16.2], [.6, 4.35, 0], 32, 'morning', ST.start + 18.9],
-    [2, 'start', [2, 15.5, 17], [19, 7.6, -7], 40, 'morning', ST.start + 37],
-    [3, 'food', [0, 8.2, 20], [0, 5, -4.5], 34, 'noon', ST.food + 41],
-    [3.36, 'where', [-2, 10, 28], [4, 5.4, -5], 38, 'noon', ST.where + 36],
+    [1, 'start', [1, 4.1, 16.2], [.6, 4.35, 0], 32, 'morning', ST.start + 24.4],
+    [2, 'start', [2, 15.5, 17], [19, 7.6, -7], 40, 'morning', ST.start + 40],
+    [3, 'food', [0, 8.2, 20], [0, 5, -4.5], 34, 'noon', ST.food + 49],
+    [3.36, 'where', [-2, 10, 28], [4, 5.4, -5], 38, 'noon', ST.where + 40],
     [3.68, 'ramen', [0, 10.5, 27], [5, 5.4, -5], 38, 'late', ST.ramen + 42],
     [4, 'house', [-1, 5.6, 20.5], [0, 5, -5], 34, 'sunset', ST.house + 44],
     [4.34, 'three', [2, 10, 28], [6, 5.4, -5], 38, 'sunset', ST.three + 48],
@@ -71,8 +71,8 @@
   const P = CUT.map(c => c[0]), track = f => { const v = CUT.map(f); if (typeof v[0] === 'number') return pchip(P, v); const n = v[0].map((_, i) => pchip(P, v.map(a => a[i]))); return p => n.map(g => g(p)); };
   const KEY = CUT.map(([p, st, e, a, fov, sky, s]) => { const f = F(st), k = SKY[sky]; const o = { eye: M.pt(f, e), look: M.pt(f, a), fov: fov * Math.PI / 180, s, sky }; for (const c of ['top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam']) o[c] = rgb(k[c]).map(v => v / 255); o.L = V.norm(M.dir(st === 'map' ? RAIL.frame(ST.start) : f, k.l)); o.at = V.norm(M.dir(f, k.at)); o.sunny = k.sunny; o.night = k.night; o.star = k.star; return o; });
   const get = {}; for (const k of ['eye', 'look', 'fov', 's', 'top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam', 'L', 'at', 'sunny', 'night', 'star']) { const v = KEY.map(o => o[k]); get[k] = track((_, i) => v[i]); }
-  const pt = (st, p) => M.pt(F(st), p), SPOT = { f1: pt('food', [-8.7, 3.1, -5.6]), f2: pt('food', [-4.6, 3.1, -5.4]), f3: pt('food', [3.1, 3.4, -5.6]), f4: pt('food', [9.3, 2.6, -5.6]), tainan: pt('house', [6.4, 5.1, -4.4]) };
-  W3.pins.forEach((p, i) => SPOT['pin' + (i + 1)] = V.add(p.p, [0, 20, 0])); const cargo = { sushi: 2, tv: 3, fuji: 4 };
+  const pt = (st, p) => M.pt(F(st), p), SPOT = { rice: pt('food', [3.3, 5.1, -6.3]), shrine: pt('house', [3.9, 10.2, -7.1]), lift: pt('house', [11.2, 6.7, -7.1]), song: pt('pop', [3.4, 6.55, -6.5]), show: pt('pop', [9.5, 8.55, -6.5]) };
+  W3.pins.forEach((p, i) => SPOT['pin' + (i + 1)] = V.add(p.p, [0, 20, 0])); const cargo = { bento: 2, tv: 3, moto: 4 }, TOP = { bento: 3.2, tv: 4.2, moto: 4.5 };
   const lists = slides.map(s => { const u = s.querySelector('.tags'); if (!u) return null; layer.append(u); return { u, li: [...u.children].map(e => ({ e, key: e.dataset.at })) }; });
 
   // MARK: 畫面大小
@@ -107,7 +107,7 @@
     slides.forEach((e, i) => {
       const d = Math.abs(p - i), o = 1 - ramp(d, .1, .52), tr = o > .002 ? d < 1e-5 ? 'none' : glue(i, VP) : null, cls = (tr ? 'L' : '') + (tr && (i === at && d < .42 || lastCls[i].includes('O')) ? 'O' : ''); if (cls !== lastCls[i]) { lastCls[i] = cls; e.style.visibility = tr ? 'visible' : 'hidden'; e.classList.toggle('live', !!tr); e.classList.toggle('on', cls.includes('O')); if (lists[i]) { lists[i].u.style.visibility = tr ? 'visible' : 'hidden'; lists[i].u.classList.toggle('on', cls.includes('O')); } }
       if (!tr) return; e.style.transform = tr; e.style.opacity = o.toFixed(3);
-      if (lists[i]) { lists[i].u.style.opacity = o.toFixed(3); for (const { e: li, key } of lists[i].li) { const q = SPOT[key] || M.pt(W3.cars[cargo[key]].o.M, [0, key === 'tv' ? 4.2 : 3.5, 0]), w = VP[3] * q[0] + VP[7] * q[1] + VP[11] * q[2] + VP[15]; if (w < .5) { li.style.transform = 'translate(-999px,-999px)'; continue; } const x = (VP[0] * q[0] + VP[4] * q[1] + VP[8] * q[2] + VP[12]) / w, y = (VP[1] * q[0] + VP[5] * q[1] + VP[9] * q[2] + VP[13]) / w; let sx = (x + 1) / 2 * W, sy = (1 - y) / 2 * H; if (W < H) { const w = li.firstChild.offsetWidth / 2 + 6; sx = clamp(sx, w, W - w); } if (d < .02) { sx = Math.round(sx); sy = Math.round(sy); } li.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`; } }
+      if (lists[i]) { lists[i].u.style.opacity = o.toFixed(3); for (const { e: li, key } of lists[i].li) { const q = SPOT[key] || M.pt(W3.cars[cargo[key]].o.M, [0, TOP[key], 0]), w = VP[3] * q[0] + VP[7] * q[1] + VP[11] * q[2] + VP[15]; if (w < .5) { li.style.transform = 'translate(-999px,-999px)'; continue; } const x = (VP[0] * q[0] + VP[4] * q[1] + VP[8] * q[2] + VP[12]) / w, y = (VP[1] * q[0] + VP[5] * q[1] + VP[9] * q[2] + VP[13]) / w; let sx = (x + 1) / 2 * W, sy = (1 - y) / 2 * H; if (W < H) { const w = li.firstChild.offsetWidth / 2 + 6; sx = clamp(sx, w, W - w); } if (d < .02) { sx = Math.round(sx); sy = Math.round(sy); } li.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`; } }
     });
   }
   /** 電腦跟不上就一級一級減負擔，動作一定要順；減了也沒有變快（例如投影機本來就只有 30 格）就還原 */

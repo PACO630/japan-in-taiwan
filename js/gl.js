@@ -72,7 +72,7 @@ class Engine {
     const ty = 1 / proj[5], tx = 1 / proj[0], X = [view[0], view[4], view[8]], Y = [view[1], view[5], view[9]], Z = [-view[2], -view[6], -view[10]];
     gl.depthFunc(gl.LEQUAL); this.sky.use({ uX: V.mul(X, tx), uY: V.mul(Y, ty), uZ: Z, uTop: k.top, uHor: k.hor, uLow: k.fog, uDisc: k.disc, uAt: [...k.at, k.sunny], uStar: k.star }); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 3); gl.depthFunc(gl.LESS);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const lit = V.add(k.amb, V.mul(k.sun, .75)).map(v => Math.min(v, 1.05)), f = this.flat.use({ ...F, uLit: lit, uTex: 0 }); gl.bindVertexArray(this.quad);
-    for (const s of this.signs) { if (!s.on || V.len(V.sub([s.M[12], s.M[13], s.M[14]], eye)) > 170) continue; f.uM(M.mul(s.M, s.S)); f.uGlow(s.glow < 0 ? 1 : s.glow * k.night); gl.bindTexture(gl.TEXTURE_2D, s.t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    for (const s of this.signs) { if (!s.on || V.len(V.sub([s.M[12], s.M[13], s.M[14]], eye)) > 170 * Math.max(1, s.r / 6)) continue; f.uM(M.mul(s.M, s.S)); f.uGlow(s.glow < 0 ? 1 : s.glow * k.night); gl.bindTexture(gl.TEXTURE_2D, s.t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     if (this.pn) { gl.depthMask(false); this.puff.use({ uVP: VP, uX: X, uY: Y, uEye: eye }); gl.bindVertexArray(this.pv); gl.bindBuffer(gl.ARRAY_BUFFER, this.pb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.pd, 0, this.pn * 10); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.pn); gl.depthMask(true); this.pn = 0; }
     gl.disable(gl.BLEND); return VP;
   }
