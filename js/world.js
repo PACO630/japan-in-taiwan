@@ -12,17 +12,17 @@ class World {
   /** 某節車在鐵軌上的位置和方向：前後兩個轉向架都踩在軌道上 */
   onRail(s) { const a = RAIL.at(s + 1.9), b = RAIL.at(s - 1.9), l = Math.hypot(a[0] - b[0], a[1] - b[1]), dx = (a[0] - b[0]) / l, dz = (a[1] - b[1]) / l; return [dx, 0, dz, 0, 0, 1, 0, 0, -dz, 0, dx, 0, (a[0] + b[0]) / 2, -.02, (a[1] + b[1]) / 2, 1]; }
   air() {
-    const E = this.E, r = random(5), P = new Mesh(); airliner(P); this.plane = E.add(P); this.clouds = [];
+    const E = this.E, r = random(5); this.clouds = [];
     for (let k = 0; k < 4; k++) { const m = new Mesh(), n = 5 + k % 3; for (let i = 0; i < n; i++) { const t = i / (n - 1) - .5, s = 1.5 - Math.abs(t) * 1.6 + r() * .4; m.ball(t * 6.4, s * .25, (r() - .5) * 1.2, s * 1.25, s * .8, s, '#FFFFFF', 9, 6); } this.clouds.push(m); }
     this.cloud = Array.from({ length: 26 }, (_, i) => { const a = r() * TAU, q = 70 + r() * 90, x = i < 18 ? Math.cos(a) * q * .8 : 100 + r() * 110, z = i < 18 ? Math.sin(a) * q * 1.25 - 5 : -250 + r() * 100; return { x, z, y: 21 + r() * 12, k: 1.3 + r() * 1.6, v: .25 + r() * .3, o: E.add(this.clouds[i % 4], { cast: false }) }; });
     // 收尾從天上看的時候，三個重點插三根大圖釘
     this.pins = [['#E0472E', ST.food], ['#8A5A3A', ST.three - 12], ['#D6417F', ST.pop]].map(([c, s]) => { const m = new Mesh(); m.cyl(0, 0, 0, .35, .8, 13, '#FFFFFF', 10); m.ball(0, 16, 0, 4.4, 4.4, 4.4, c, 22, 14); m.ball(-1.5, 17.8, 2.6, 1, .8, .7, shade(c, .55), 10, 6); const p = M.pt(RAIL.frame(s), [0, 0, -5]); return { p, o: E.add(m, { M: M.t(...p) }) }; });
   }
-  /** s：車頭在哪；pin：圖釘長出多少；fly：飛機在哪（矩陣） */
-  update(t, { s, pin, fly, eye }) {
+  /** s：車頭在哪；pin：圖釘長出多少 */
+  update(t, { s, pin, eye }) {
     this.cars.forEach(c => { c.o.M = this.onRail(s - c.gap); }); this.tv.M = M.mul(this.cars[3].o.M, M.t(-.3, 1.5, .63));
     for (const c of this.cloud) { const x = c.x + Math.sin(t * c.v * .05 + c.z) * 9, d = Math.hypot(x - eye[0], c.y - eye[1], c.z - eye[2]); c.o.on = d > 14 * c.k; c.o.M = [c.k, 0, 0, 0, 0, c.k, 0, 0, 0, 0, c.k, 0, x, c.y, c.z, 1]; }
-    this.plane.on = !!fly; if (fly) this.plane.M = fly; this.pins.forEach((p, i) => { const k = clamp(pin * 1.5 - i * .25), e = k <= 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); p.o.on = k > .01; p.o.M = M.all(M.t(...p.p), M.s(e)); });
+    this.pins.forEach((p, i) => { const k = clamp(pin * 1.5 - i * .25), e = k <= 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); p.o.on = k > .01; p.o.M = M.all(M.t(...p.p), M.s(e)); });
     for (const f of TICK) f(t, this.E);
   }
   glows(night, eye) { if (night > .02) for (const [p, r, c, a] of LIGHTS) if (Math.hypot(p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]) < 80) this.E.dot(p, r, c, a * night, 0, 1); }

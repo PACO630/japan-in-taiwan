@@ -30,7 +30,7 @@
   addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1)); if (n) show(n - 1, 0); });
 
   document.querySelectorAll('.tags li').forEach(li => { const i = [...li.parentNode.children].indexOf(li), s = document.createElement('span'), b = document.createElement('b'); b.textContent = li.textContent; li.textContent = ''; s.className = 'tag'; s.style.setProperty('--i', i); s.append(b); li.append(s); });
-  function flat() { off3d = true; root.classList.add('flat'); root.style.setProperty('--bg', ['#BFE3EF', '#BFE3EF', '#BFE3EF', '#BDE4F2', '#BDE4F2', '#F6D9A8', '#F4B27C', '#F4B27C', '#1D1B45', '#1D1B45', '#F7CDC4', '#BFE3EF', '#FFDCA6', '#BFE3EF'][at]); slides.forEach((e, k) => { const on = k === at; e.style.visibility = on ? 'visible' : 'hidden'; e.style.opacity = on ? 1 : 0; e.classList.toggle('on', on); e.classList.toggle('live', on); }); }
+  function flat() { off3d = true; root.classList.add('flat'); root.style.setProperty('--bg', ['#BFE3EF', '#BFE3EF', '#BFE3EF', '#BDE4F2', '#F4B27C', '#1D1B45', '#BFE3EF', '#BFE3EF'][at]); slides.forEach((e, k) => { const on = k === at; e.style.visibility = on ? 'visible' : 'hidden'; e.style.opacity = on ? 1 : 0; e.classList.toggle('on', on); e.classList.toggle('live', on); }); }
 
   show(at, 0); await Promise.race([document.fonts.load('700 20px Sign', 'Food日本'), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
   let W3; const ask = location.search; try { if (/[?&]flat\b/.test(ask)) throw new Error('flat'); W3 = new World(cv); } catch (e) { console.warn('3D off:', e.message); flat(); return; }
@@ -54,29 +54,24 @@
     [1, 'start', [1, 4.1, 16.2], [.6, 4.35, 0], 32, 'morning', ST.start + 18.9],
     [2, 'start', [2, 15.5, 17], [19, 7.6, -7], 40, 'morning', ST.start + 37],
     [3, 'food', [0, 8.2, 20], [0, 5, -4.5], 34, 'noon', ST.food + 41],
-    [4, 'where', [0, 7.4, 23], [0, 5.6, -5], 34, 'noon', ST.where + 41],
-    [5, 'ramen', [-1, 13.2, 6], [0, 7.5, -7], 38, 'late', ST.ramen + 42],
-    [6, 'house', [-1, 5.6, 20.5], [0, 5, -5], 34, 'sunset', ST.house + 44],
-    [7, 'three', [0, 6.6, 23.5], [0, 5.4, -5], 34, 'sunset', ST.three + 46],
-    [7.4, 'three', [30, 26, 22], [62, 12, -6], 42, 'sunset', ST.three + 78],
-    [7.72, 'pop', [-26, 16, 24], [0, 8, -6], 38, 'night', ST.pop - 16],
-    [8, 'pop', [-1.4, 6.6, 20.5], [-1.4, 6.8, -5], 36, 'night', ST.pop + 13.4],
-    [9, 'screen', [0, TV.y + TV.h / 2, TV.z + 1], [0, TV.y + TV.h / 2, TV.z], 32, 'night', ST.screen + 13.4],
-    [9.45, 'screen', [-14, 20, 24], [40, 14, -34], 44, 'dawn', ST.screen + 50],
-    [10, 'japan', [2.4, 8.4, 34], [2.4, 6.7, -4], 36, 'dawn', ST.screen + 70],
-    [10.45, 'map', [96, 104, 40], [60, 6, -100], 40, 'day', ST.screen + 74],
-    [11, 'map', [60, 254, 204], [-43, 0, 10], 35, 'day', ST.screen + 78],
-    [11.5, 'east', [-24, 46, 20], [2, 3, -8], 38, 'day', ST.east - 22],
-    [11.76, 'east', [-21, 17, 14], [3, 4, -9], 38, 'day', ST.east - 5],
-    [12, 'east', [-13.5, 4.4, 11.5], [3.4, 4.7, -9], 38, 'rise', ST.east + 9],
-    [12.5, 'east', [40, 17, 17], [66, 4, 0], 40, 'morning', ST.east + 70],
-    [13, 'start', [5.6, 4.4, 19.5], [.2, 5.2, -3], 34, 'morning', T + ST.start + 5.2],
+    [3.36, 'where', [-2, 10, 28], [4, 5.4, -5], 38, 'noon', ST.where + 36],
+    [3.68, 'ramen', [0, 10.5, 27], [5, 5.4, -5], 38, 'late', ST.ramen + 42],
+    [4, 'house', [-1, 5.6, 20.5], [0, 5, -5], 34, 'sunset', ST.house + 44],
+    [4.34, 'three', [2, 10, 28], [6, 5.4, -5], 38, 'sunset', ST.three + 48],
+    [4.6, 'three', [30, 26, 22], [62, 12, -6], 42, 'sunset', ST.three + 78],
+    [4.8, 'pop', [-26, 16, 24], [0, 8, -6], 38, 'night', ST.pop - 16],
+    [5, 'pop', [-1.4, 6.6, 20.5], [-1.4, 6.8, -5], 36, 'night', ST.pop + 13.4],
+    [5.2, 'map', [26, 30, -66], [25, 6, -106], 40, 'night', ST.pop + 34],
+    [5.46, 'map', [42, 92, 0], [16, 2, -84], 40, 'dawn', ST.pop + 80],
+    [6, 'map', [60, 254, 204], [-43, 0, 10], 35, 'day', ST.pop + 146],
+    [6.46, 'start', [26, 74, 66], [2, 2, -4], 38, 'day', T + ST.start - 60],
+    [6.78, 'start', [11, 17, 33], [1, 4.4, -3], 36, 'morning', T + ST.start - 14],
+    [7, 'start', [5.6, 4.4, 19.5], [.2, 5.2, -3], 34, 'morning', T + ST.start + 5.2],
   ];
-  { const c = CUT.find(c => c[0] === 9), d = TV.w / 2 / Math.tan(c[4] * Math.PI / 360) / (16 / 9) / .575; c[2] = [0, TV.y + TV.h / 2, TV.z + d]; c[3] = [0, TV.y + TV.h / 2, TV.z]; }
   const P = CUT.map(c => c[0]), track = f => { const v = CUT.map(f); if (typeof v[0] === 'number') return pchip(P, v); const n = v[0].map((_, i) => pchip(P, v.map(a => a[i]))); return p => n.map(g => g(p)); };
   const KEY = CUT.map(([p, st, e, a, fov, sky, s]) => { const f = F(st), k = SKY[sky]; const o = { eye: M.pt(f, e), look: M.pt(f, a), fov: fov * Math.PI / 180, s, sky }; for (const c of ['top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam']) o[c] = rgb(k[c]).map(v => v / 255); o.L = V.norm(M.dir(st === 'map' ? RAIL.frame(ST.start) : f, k.l)); o.at = V.norm(M.dir(f, k.at)); o.sunny = k.sunny; o.night = k.night; o.star = k.star; return o; });
   const get = {}; for (const k of ['eye', 'look', 'fov', 's', 'top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam', 'L', 'at', 'sunny', 'night', 'star']) { const v = KEY.map(o => o[k]); get[k] = track((_, i) => v[i]); }
-  const pt = (st, p) => M.pt(F(st), p), SPOT = { f1: pt('food', [-8.7, 3.1, -5.6]), f2: pt('food', [-4.6, 3.1, -5.4]), f3: pt('food', [3.1, 3.4, -5.6]), f4: pt('food', [9.3, 2.6, -5.6]), mall: pt('where', [-11, 6.3, -5.4]), market: pt('where', [-.05, 4.6, -5]), school: pt('where', [9.4, 7.8, -7]), tainan: pt('house', [6.4, 5.1, -4.4]), museum: pt('three', [-9.3, 5, -6]), cafe: pt('three', [1.1, 5, -6]), space: pt('three', [9.3, 5, -6]), jfood: pt('japan', [3.6, 3.2, -1]), jshop: pt('japan', [14.4, 3, .4]), jview: pt('japan', [-12, 13.2, -24]) };
+  const pt = (st, p) => M.pt(F(st), p), SPOT = { f1: pt('food', [-8.7, 3.1, -5.6]), f2: pt('food', [-4.6, 3.1, -5.4]), f3: pt('food', [3.1, 3.4, -5.6]), f4: pt('food', [9.3, 2.6, -5.6]), tainan: pt('house', [6.4, 5.1, -4.4]) };
   W3.pins.forEach((p, i) => SPOT['pin' + (i + 1)] = V.add(p.p, [0, 20, 0])); const cargo = { sushi: 2, tv: 3, fuji: 4 };
   const lists = slides.map(s => { const u = s.querySelector('.tags'); if (!u) return null; layer.append(u); return { u, li: [...u.children].map(e => ({ e, key: e.dataset.at })) }; });
 
@@ -90,7 +85,7 @@
   addEventListener('resize', size); size();
   const lens = p => { const at = get.look(p), e = get.eye(p), eye = V.add(at, V.mul(V.sub(e, at), cam.g)); eye[1] = Math.max(eye[1], 1.6); return { at, eye, tan: Math.tan(get.fov(p) / 2) * cam.z, dist: V.len(V.sub(eye, at)) }; };
   /** 每一頁的牌子是立在場景裡的一片透明板：到站時剛好對齊螢幕，離開時照透視飛走 */
-  const PLANE = slides.map((_, i) => i === 9 ? 1 : i === 11 ? .5 : .62);
+  const PLANE = slides.map((_, i) => i === 6 ? .5 : .62);
   function glue(i, VP) {
     const c = lens(i), D = c.dist * PLANE[i], a = W / H, iv = invRigid(M.look(c.eye, c.at)), A = [2 / W * c.tan * a * D, 0, 0, 0, 0, -2 / H * c.tan * D, 0, 0, 0, 0, 1, 0, -c.tan * a * D, c.tan * D, -D, 1], m = M.mul(VP, M.mul(iv, A)), w = (x, y) => m[3] * x + m[7] * y + m[15];
     if (Math.min(w(0, 0), w(W, 0), w(0, H), w(W, H)) < D * .08) return null; const o = [0, 4, 12].map(k => [W / 2 * (m[k] + m[k + 3]), H / 2 * (m[k + 3] - m[k + 1]), m[k + 3]]), n = o[2][2]; return `matrix3d(${[o[0][0], o[0][1], 0, o[0][2], o[1][0], o[1][1], 0, o[1][2], 0, 0, n, 0, o[2][0], o[2][1], 0, o[2][2]].map(v => +(v / n).toFixed(9)).join()})`;
@@ -98,20 +93,19 @@
   const invRigid = m => M.rigid(m);
 
   // MARK: 一格一格
-  let p = at > 0 || still.matches ? at : -1, a1 = p, a2 = p, last = 0, t = 0, prevLook = {}; const SLOW = { 7: .7, 9: .72, 10: .78, 11: .72, 12: .74, '-1': .5 };
+  let p = at > 0 || still.matches ? at : -1, a1 = p, a2 = p, last = 0, t = 0, prevLook = {}; const SLOW = { 3: .76, 4: .64, 5: .7, 6: .72, '-1': .5 };
   /** 三層平滑：起步柔、停得軟，半路再按也不會頓 */
   function move(dt) { const d = Math.abs(at - p); if (still.matches) { p = a1 = a2 = at; return; } if (d < 1e-5) { p = a1 = a2 = at; return; } const k = 6.4 * (SLOW[Math.floor(Math.min(p, at) + 1e-3)] || 1) * (d > 1.6 ? .8 : 1), n = Math.max(1, Math.round(dt * 240)), h = 1 - Math.exp(-k * dt / n); for (let i = 0; i < n; i++) { a1 += (at - a1) * h; a2 += (a1 - a2) * h; p += (a2 - p) * h; } }
   function scene(p, t, dom) {
-    const c = lens(p), high = ramp(p, 10.1, 10.6) * (1 - ramp(p, 11.35, 11.8)), sky = { fog: null }; for (const k of ['top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam', 'sunny', 'night', 'star']) sky[k] = get[k](p); sky.L = V.norm(get.L(p)); sky.at = V.norm(get.at(p)); sky.fog = V.mix(sky.hor, sky.top, .12);
-    let fly = null; { const q = clamp((p - 9.05) / 1.6), A = pt('screen', [-30, 9, -22]), B = pt('japan', [-12, 13.4, 7]), Z = pt('japan', [40, 27, -30]); if (p > 9.02 && p < 10.7) { const e = q < .594 ? ramp(q, 0, .72) / ramp(.594, 0, .72) : 1, drift = p > 9.8 ? t * .1 : 0, pos = V.mix(A, B, e); pos[1] += Math.sin(e * Math.PI) * 13; const out = ramp(p, 10.02, 10.6), P2 = V.mix(pos, Z, out), d = V.norm(V.sub(B, A)); fly = M.all(M.t(P2[0], P2[1] + Math.sin(t * .8) * .18, P2[2]), M.ry(-Math.atan2(d[2], d[0]) - .5 * ramp(p, 9.5, 10)), M.rz(.1 * (1 - e) + .05), M.rx(Math.sin(t * .6) * .03 + .12), M.s(1.15)); } }
-    W3.update(t, { s: get.s(p), pin: ramp(p, 10.7, 11.05) * (1 - ramp(p, 11.2, 11.45)), fly, eye: c.eye }); W3.glows(sky.night, c.eye);
+    const c = lens(p), high = ramp(p, 5.24, 5.66) * (1 - ramp(p, 6.3, 6.72)), sky = { fog: null }; for (const k of ['top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam', 'sunny', 'night', 'star']) sky[k] = get[k](p); sky.L = V.norm(get.L(p)); sky.at = V.norm(get.at(p)); sky.fog = V.mix(sky.hor, sky.top, .12);
+    W3.update(t, { s: get.s(p), pin: ramp(p, 5.7, 6.02) * (1 - ramp(p, 6.14, 6.4)), eye: c.eye }); W3.glows(sky.night, c.eye);
     const a = W / H, far = lerp(620, 1500, high), near = lerp(.6, 8, high), proj = M.persp(2 * Math.atan(c.tan), a, near, far), view = M.look(c.eye, c.at), f = V.norm(V.sub(c.at, c.eye)), reach = lerp(30, 150, high) * (W / H < 1 ? 1.3 : 1), focus = high > .01 ? V.mix(V.add(c.eye, V.mul(f, Math.min(c.dist, 26))), [5, 0, 0], high) : V.add(c.eye, V.mul(f, Math.min(c.dist, 26) + 1));
     const VP = W3.E.frame({ eye: c.eye, view, proj, sky, t, focus: high > .5 ? focus : focus, reach, shade: EASY[easy][1] ? 1 - Math.sin(high * Math.PI) * .9 : 0, hold: EASY[easy][1] === 2 && ++beat & 1, fogDen: lerp(1 / 210, 1 / 900, high) }); if (dom) boards(p, VP);
   }
   const lastCls = slides.map(() => '');
   function boards(p, VP) {
     slides.forEach((e, i) => {
-      const d = Math.abs(p - i), o = i === 9 ? 1 - ramp(d, .42, .85) : 1 - ramp(d, .1, .52), tr = o > .002 ? d < 1e-5 ? 'none' : glue(i, VP) : null, cls = (tr ? 'L' : '') + (tr && (i === at && d < .42 || lastCls[i].includes('O')) ? 'O' : ''); if (cls !== lastCls[i]) { lastCls[i] = cls; e.style.visibility = tr ? 'visible' : 'hidden'; e.classList.toggle('live', !!tr); e.classList.toggle('on', cls.includes('O')); if (lists[i]) { lists[i].u.style.visibility = tr ? 'visible' : 'hidden'; lists[i].u.classList.toggle('on', cls.includes('O')); } }
+      const d = Math.abs(p - i), o = 1 - ramp(d, .1, .52), tr = o > .002 ? d < 1e-5 ? 'none' : glue(i, VP) : null, cls = (tr ? 'L' : '') + (tr && (i === at && d < .42 || lastCls[i].includes('O')) ? 'O' : ''); if (cls !== lastCls[i]) { lastCls[i] = cls; e.style.visibility = tr ? 'visible' : 'hidden'; e.classList.toggle('live', !!tr); e.classList.toggle('on', cls.includes('O')); if (lists[i]) { lists[i].u.style.visibility = tr ? 'visible' : 'hidden'; lists[i].u.classList.toggle('on', cls.includes('O')); } }
       if (!tr) return; e.style.transform = tr; e.style.opacity = o.toFixed(3);
       if (lists[i]) { lists[i].u.style.opacity = o.toFixed(3); for (const { e: li, key } of lists[i].li) { const q = SPOT[key] || M.pt(W3.cars[cargo[key]].o.M, [0, key === 'tv' ? 4.2 : 3.5, 0]), w = VP[3] * q[0] + VP[7] * q[1] + VP[11] * q[2] + VP[15]; if (w < .5) { li.style.transform = 'translate(-999px,-999px)'; continue; } const x = (VP[0] * q[0] + VP[4] * q[1] + VP[8] * q[2] + VP[12]) / w, y = (VP[1] * q[0] + VP[5] * q[1] + VP[9] * q[2] + VP[13]) / w; let sx = (x + 1) / 2 * W, sy = (1 - y) / 2 * H; if (W < H) { const w = li.firstChild.offsetWidth / 2 + 6; sx = clamp(sx, w, W - w); } if (d < .02) { sx = Math.round(sx); sy = Math.round(sy); } li.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`; } }
     });
