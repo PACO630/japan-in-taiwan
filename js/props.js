@@ -41,12 +41,16 @@ function ramenBowl(m) {
 }
 /** 夾起來的麵：筷子＋麵條，會上下動 */
 function ramenLift(m) { const r = random(9); for (let i = 0; i < 16; i++) { const a = r() * TAU, q = r() * .2, x = Math.cos(a) * q * 1.6, z = Math.sin(a) * q, w = r() * 6, p = []; for (let j = 0; j <= 10; j++) { const t = j / 10; p.push([x * (1 + t * 1.2) + Math.sin(t * 5 + w) * .05, -2.7 * t, z * (1 + t * 1.6) + Math.cos(t * 4 + w) * .05]); } m.tube(p, .06, i % 3 ? '#FBE08E' : '#F5D274', 5); } for (const z of [-.13, .13]) m.tube([[-.75, -.12, z * 1.2], [1.4, .5, z * 1.7], [4.6, 1.45, z * 2.9]], .085, '#8E3B2A', 7, 1.5); }
-function curry(m) {
-  m.lathe(0, 0, 0, [[1.5, 0], [1.6, .12], [2.5, .42], [2.62, .46], [2.5, .5], [1.7, .26], [0, .24]], '#FBFDFE', 36, 1.08, .84); m.lathe(0, .02, 0, [[2.53, .47], [2.6, .485], [2.62, .46]], '#3F78B5', 36, 1.08, .84);
-  m.ball(.62, .3, -.05, 1.62, .42, 1.25, '#8E4A1C', 26, 8, .85); m.ball(.72, .42, .1, 1.35, .36, 1, '#A35A22', 24, 8, .9); m.ball(-1.05, .32, 0, 1.2, .95, 1.18, '#FFFDF4', 20, 10);
-  for (let i = 0; i < 5; i++) m.at(-.72 + i * .47, .66 + i * .02, .12, m => m.in(M.rz(.5), m => { m.ball(0, .28, 0, .19, .62, .82, '#C97A2B', 10, 8, .55); m.ball(.045, .28, 0, .17, .52, .7, '#F7D9AE', 10, 8, .55); }), .08);
-  for (const [x, z, c] of [[1.75, .55, '#F28A2E'], [1.35, -.62, '#F28A2E'], [1.95, -.2, '#F3D27A'], [.9, .85, '#F3D27A'], [.55, -.8, '#F28A2E']]) m.at(x, .66, z, m => m.ball(0, 0, 0, .24, .2, .24, c, 8, 6, .5), x * 3); for (let i = 0; i < 9; i++) m.ball(-1.75 + (i % 3) * .14, .72 + (i % 2) * .07, .5 + Math.floor(i / 3) * .13, .1, .08, .1, '#D8293A', 6, 4);
-  m.tube([[2.3, .62, 1.55], [.9, .35, 2.05], [-.6, .3, 2.2]], .07, '#C7D0D6', 6); m.ball(-1.05, .3, 2.24, .52, .1, .3, '#D7DFE4', 12, 6);
+/** 飯糰：木盤上兩個包海苔的三角飯糰，配黃蘿蔔 */
+function onigiri(m) {
+  const r = random(37), rice = '#FBF8EF', d = .85, q = .5, h = d / 2 + q; m.box(0, .26, 0, 4.7, .17, 2.1, C.woodL, '#D3A672'); for (const x of [-1.6, 1.6]) m.box(x, 0, 0, .3, .28, 1.9, C.wood);
+  const tri = k => { const p = []; for (const c of [90, 210, 330]) for (let i = 0; i <= 6; i++) { const a = c / 180 * Math.PI, b = (c - 60 + i * 20) / 180 * Math.PI; p.push([Math.cos(a) * d + Math.cos(b) * k, Math.sin(a) * d + Math.sin(b) * k]); } return p; };
+  const one = (x, z, ry, k) => m.at(x, .43, z, m => m.in(M.t(0, h, 0), m => {
+    m.prism(tri(q), -.4, .4, rice); m.prism(tri(q - .07), -.49, .49, rice); m.prism(tri(q - .17), -.54, .54, rice); m.box(0, -h - .01, 0, 1.02, 1.02, 1.12, '#20352B', '#2F4C3F');
+    for (let i = 0; i < 150; i++) { const a = r() * TAU, u = Math.sqrt(r()) * 1.3, X = Math.cos(a) * u, Y = Math.sin(a) * u; if (Y < -.78 || Y > 1.08 - Math.abs(X) * 1.62 || (Math.abs(X) < .56 && Y < .14)) continue; m.in(M.all(M.t(X, Y, .53), M.rz(r() * 3)), m => m.ball(0, 0, 0, .115, .055, .05, ['#FFFFFF', '#F1ECDC'][i & 1], 6, 4)); }
+    m.ball(0, .52, .53, .19, .17, .1, '#D5372B', 12, 8);
+  }), ry, k);
+  one(-1.08, -.1, .2, 1); one(1.2, -.2, -.22, .92); for (let i = 0; i < 4; i++) m.in(M.all(M.t(-.12 + i * .2, .46, .72), M.rz(-.28)), m => m.cyl(0, 0, 0, .23, .23, .08, '#F2C230', 14, '#F9D95C'));
 }
 /** 屋瓦：中間凹下去的坡面，加一條一條的瓦。a、b 是屋簷兩端，c、d 是屋脊兩端 */
 function slope(m, a, b, c, d, col = C.tile, ribs = 12, dip = .16, thick = .13) {

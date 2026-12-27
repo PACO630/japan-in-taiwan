@@ -28,7 +28,7 @@ function setStart(E) {
 function setFood(E) {
   const F = RAIL.frame(ST.food), m = new Mesh(), r = random(8); 
   m.box(0, 0, -6.1, 25, .3, 7, '#D9CDB4', '#F2E8D3'); for (let i = 0; i < 24; i++) m.box(-12 + i * 1.04, .3, -2.75, .5, .03, .22, i & 1 ? C.red : '#FFFFFF');
-  m.at(-8.7, .3, -6, m => sushiSet(m), .12, 1.02); m.at(-2.9, .3, -6, m => ramenBowl(m), 0, .98); m.at(3.3, .3, -6.3, m => riceBowl(m), 0, 1.32); m.at(9.7, .3, -6, m => curry(m), -.12, .98);
+  m.at(-8.7, .3, -6, m => sushiSet(m), .12, 1.02); m.at(-2.9, .3, -6, m => ramenBowl(m), 0, .98); m.at(3.3, .3, -6.3, m => riceBowl(m), 0, 1.32); m.at(9.7, .3, -6, m => onigiri(m), -.14, 1.02);
   m.at(-2.55, 4.75, -5.6, m => ramenLift(m), .25, .72);
   crowd(m, r, 17, -12, 12, -3, -3.6, .88, .3); for (const x of [-12, -5.9, 6.9, 12.1]) tree(m, x, .25, -8.8, .85, 'round', r); E.add(m, { M: F });
   TICK.push((t, e) => { steam(e, F, [-2.9, 2.6, -6], 1.5, t, 7); steam(e, F, [3.3, 4.6, -6.6], 1.6, t + 2, 7, .26); });
