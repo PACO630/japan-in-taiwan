@@ -71,7 +71,7 @@
   const P = CUT.map(c => c[0]), track = f => { const v = CUT.map(f); if (typeof v[0] === 'number') return pchip(P, v); const n = v[0].map((_, i) => pchip(P, v.map(a => a[i]))); return p => n.map(g => g(p)); };
   const KEY = CUT.map(([p, st, e, a, fov, sky, s]) => { const f = F(st), k = SKY[sky]; const o = { eye: M.pt(f, e), look: M.pt(f, a), fov: fov * Math.PI / 180, s, sky }; for (const c of ['top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam']) o[c] = rgb(k[c]).map(v => v / 255); o.L = V.norm(M.dir(st === 'map' ? RAIL.frame(ST.start) : f, k.l)); o.at = V.norm(M.dir(f, k.at)); o.sunny = k.sunny; o.night = k.night; o.star = k.star; return o; });
   const get = {}; for (const k of ['eye', 'look', 'fov', 's', 'top', 'hor', 'amb', 'gnd', 'sun', 'disc', 'deep', 'shal', 'foam', 'L', 'at', 'sunny', 'night', 'star']) { const v = KEY.map(o => o[k]); get[k] = track((_, i) => v[i]); }
-  const pt = (st, p) => M.pt(F(st), p), SPOT = { rice: pt('food', [3.3, 5.1, -6.3]), shrine: pt('house', [3.9, 10.2, -7.1]), lift: pt('house', [11.2, 6.7, -7.1]), song: pt('pop', [3.4, 6.55, -6.5]), show: pt('pop', [9.5, 8.55, -6.5]) };
+  const pt = (st, p) => M.pt(F(st), p), SPOT = { rice: pt('food', [3.3, 5.1, -6.3]), roof: pt('house', [5.7, 10.2, -7.1]), floors: pt('house', [11.2, 6.7, -7.1]), anime: pt('pop', [3.4, 6.55, -6.5]), show: pt('pop', [9.5, 8.55, -6.5]) };
   W3.pins.forEach((p, i) => SPOT['pin' + (i + 1)] = V.add(p.p, [0, 20, 0])); const cargo = { ichiban: 2, oden: 3, taxi: 4 }, TOP = { ichiban: 5.15, oden: 4.75, taxi: 4.05 };
   const lists = slides.map(s => { const u = s.querySelector('.tags'); if (!u) return null; layer.append(u); return { u, li: [...u.children].map(e => ({ e, key: e.dataset.at })) }; });
 
