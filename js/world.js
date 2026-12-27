@@ -3,12 +3,12 @@ class World {
   constructor(canvas) {
     const E = this.E = new Engine(canvas); buildLand(E); setStart(E); setFood(E); setWhere(E); setRamen(E); setHouse(E); setThree(E); setPop(E); setScreen(E); setJapan(E); setEast(E); this.train(); this.air();
   }
-  /** 車頭、車廂、四節載貨的平車：榻榻米、關東煮、計程車、富士山 */
+  /** 車頭、車廂、四節載貨的平車：一級棒、關東煮、計程車、富士山 */
   train() {
     const E = this.E, mk = f => { const m = new Mesh(); f(m); return E.add(m); }, goods = f => m => { wagon(m); m.at(0, 1, 0, f); };
-    this.cars = [[0, m => railcar(m, true)], [6.55, m => railcar(m, false)], [29.1, goods(tatami)], [23.6, goods(oden)], [18.1, goods(taxi)], [12.6, goods(m => { m.box(0, 0, 0, 4.3, .2, 1.8, '#6CB868'); m.at(-.25, .15, 0, m => m.in(M.s(1, 1, .62), m => fuji(m, 1.62, 2.35, 22, 5))); m.at(1.62, .2, .32, m => torii(m, .27)); m.at(1.7, .2, -.45, m => sakura(m, 0, 0, .34)); m.at(-1.8, .2, .4, m => sakura(m, 0, 0, .3)); })]].map(([gap, f]) => ({ gap, o: mk(f) }));
+    this.cars = [[0, m => railcar(m, true)], [6.55, m => railcar(m, false)], [29.1, goods(ichiban)], [23.6, goods(oden)], [18.1, goods(taxi)], [12.6, goods(m => { m.box(0, 0, 0, 4.3, .2, 1.8, '#6CB868'); m.at(-.25, .15, 0, m => m.in(M.s(1, 1, .62), m => fuji(m, 1.62, 2.35, 22, 5))); m.at(1.62, .2, .32, m => torii(m, .27)); m.at(1.7, .2, -.45, m => sakura(m, 0, 0, .34)); m.at(-1.8, .2, .4, m => sakura(m, 0, 0, .3)); })]].map(([gap, f]) => ({ gap, o: mk(f) }));
     const sign = (car, text, w, h, bg, fg, p) => ({ car, p: M.t(...p), o: E.sign(board(w, h, x => { x.fillStyle = bg; x.beginPath(); x.roundRect(0, 0, w, h, h * .16); x.fill(); x.fillStyle = fg; type(x, text, h * .74); x.fillText(text, w / 2, h * .53); }, 160), M.id(), w, h, .9) });
-    this.words = [sign(3, 'おでん', 2.5, .78, '#FFF6E6', C.red, [0, 1.17, .85]), sign(4, 'TAXI', .84, .3, '#FFF6D8', C.ink, [-.2, 3.43, .16])]; TICK.push((t, e) => steam(e, this.cars[3].o.M, [0, 2.3, 0], 1.1, t, 6, .24, .62));
+    this.words = [sign(2, 'いちばん', 2.5, .66, '#FFF6E6', '#2F6FB0', [0, 1.16, .97]), sign(3, 'おでん', 2.5, .78, '#FFF6E6', C.red, [0, 1.17, .85]), sign(4, 'TAXI', .84, .3, '#FFF6D8', C.ink, [-.2, 3.43, .16])]; TICK.push((t, e) => steam(e, this.cars[3].o.M, [0, 2.3, 0], 1.1, t, 6, .24, .62));
   }
   /** 某節車在鐵軌上的位置和方向：前後兩個轉向架都踩在軌道上 */
   onRail(s) { const a = RAIL.at(s + 1.9), b = RAIL.at(s - 1.9), l = Math.hypot(a[0] - b[0], a[1] - b[1]), dx = (a[0] - b[0]) / l, dz = (a[1] - b[1]) / l; return [dx, 0, dz, 0, 0, 1, 0, 0, -dz, 0, dx, 0, (a[0] + b[0]) / 2, -.02, (a[1] + b[1]) / 2, 1]; }
