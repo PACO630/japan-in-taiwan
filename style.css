@@ -91,7 +91,7 @@ ol, ul { list-style: none; } i { font-style: normal; }
   .eki, .side, .ask { left: 50%; translate: -50% 0; top: calc(9 * var(--u)); } .cover, #s8 .cover { left: 50%; } .eki:not(.cover) { width: calc(96 * var(--u)); } .side { text-align: center; }
   .line { left: calc(50% - 58 * var(--u)); width: calc(116 * var(--u)); padding-inline: calc(1 * var(--u)); }
   .plaque { right: 50%; translate: 50% 0; top: calc(46 * var(--u)); } .plaque::before { display: none; } .tag b { font-size: calc(4.6 * var(--u)); } .big .tag b { font-size: calc(5 * var(--u)); }
-  html:not(.flat) [data-at="tv"] .tag { padding-bottom: calc(22 * var(--u)); } html:not(.flat) [data-at="tv"] .tag::after { height: calc(22.1 * var(--u)); }
+  html:not(.flat) [data-at="oden"] .tag { padding-bottom: calc(22 * var(--u)); } html:not(.flat) [data-at="oden"] .tag::after { height: calc(22.1 * var(--u)); }
   #s5 .plaque { right: calc(50% + 24 * var(--u)); translate: none; }
 }
 /* 不要動畫 */

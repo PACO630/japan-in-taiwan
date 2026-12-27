@@ -4,7 +4,7 @@
 import json, math, os, re, struct, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); WEB = os.path.abspath(os.path.join(HERE, "..")); SRC = os.path.expanduser("~/Library/Fonts/SourceHanSansTC-Bold.otf")
 read = lambda f: open(os.path.join(WEB, f), encoding="utf-8").read()
-text = re.sub(r"<head>.*?</head>|<!--.*?-->|<[^>]*>", " ", read("index.html"), flags=re.S) + "".join("".join(re.findall(r"'([^'\n]*)'", re.sub(r"(?m)(?<=[;{}\s])//[^\n]*$|/\*[\s\S]*?\*/", "", read("js/sets.js")))))
+text = re.sub(r"<head>.*?</head>|<!--.*?-->|<[^>]*>", " ", read("index.html"), flags=re.S) + "".join("".join(re.findall(r"'([^'\n]*)'", re.sub(r"(?m)(?<=[;{}\s])//[^\n]*$|/\*[\s\S]*?\*/", "", read("js/sets.js") + read("js/world.js")))))
 chars = sorted({c for c in text if ord(c) > 32 and (ord(c) < 127 or ord(c) > 0x2000 or c in "·©")} | set(map(chr, range(33, 127))))
 with tempfile.TemporaryDirectory() as t:
     open(t + "/c.txt", "w", encoding="utf-8").write("".join(chars)); subprocess.run(["swiftc", "-O", HERE + "/glyph.swift", "-o", t + "/g"], check=True); d = json.loads(subprocess.run([t + "/g", t + "/c.txt", SRC], check=True, capture_output=True, text=True).stdout)
